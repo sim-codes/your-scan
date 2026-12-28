@@ -1,91 +1,158 @@
-# Welcome to your-scan 👋
-
-Your Scan
+# Your Scan
 
 Handwritten text recognition and conversion using OCR.
 
-Your Scan is a handwritten text recognition and conversion application that turns handwritten notes into clean, editable digital text. It was built as a final year project for the B.Sc. Computer Science program at Adeleke University, Ede.
+## Table of contents
 
-Retyping handwritten notes is slow and error-prone. Your Scan lets users capture or upload an image of handwriting and converts it into digital text they can read, edit, and save.
+- [Overview](#overview)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Team](#team)
 
-Features
-Capture or upload images of handwritten text
-OCR-based recognition of handwriting
-Conversion of recognized text into editable digital text
+## Overview
 
-Tech Stack
+Your Scan is a mobile app that turns handwritten notes into clean, editable digital text. It was built as a final year project for the B.Sc. Computer Science programme at Adeleke University, Ede.
 
-Frontend / App: React Native
-OCR / Recognition: APILayer OCR API
-FireBase: Backend as a service to handle authentication data storage and document management
-Design: Figma
+Retyping handwritten notes is slow and error-prone. With Your Scan, you take or upload a picture of the writing, then read, edit and save it as text.
 
+## Features
 
-Usage
-Open the app.
-Capture a photo or upload an image of handwritten text.
-Wait for the app to process the image.
-Review the recognized text, edit it if needed, and [copy / save / export] it.
-How It Works
-Image input: the user provides a photo or scan of handwriting.
-Preprocessing: [e.g. resizing, grayscale, noise removal, if applicable].
-Recognition: the OCR engine identifies the handwritten characters.
-Conversion: the recognized output is returned as editable text.
+- Take a photo with the camera or pick one from your files
+- Turn the writing in the photo into text
+- Edit the text in a rich text editor
+- Export it as a `.txt`, `.docx` or `.pdf` file and share it
+- Search, sort, rename and delete saved files
+- Sign up with email and password, and sync saved files to the cloud
 
-Team
-Role	Name
-Product design (UX/UI)	Oluwadimu Samuel
-Development	Segun Ibrahim Michael (SIM)
-Limitations and Future Improvements
-Recognition accuracy depends on handwriting clarity and image quality
-[Add known limitations]
-[Add planned improvements, e.g. more languages, better accuracy, cloud sync]
+Files are saved on the device, so an account is only needed for syncing.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## How it works
 
-## Get started
+```mermaid
+flowchart LR
+    subgraph capture [1. Capture]
+        A([Take or pick a photo])
+    end
+    subgraph read [2. Read]
+        direction TB
+        B[Upload to Cloudinary] --> C[APILayer reads the writing]
+    end
+    subgraph keep [3. Edit and keep]
+        direction TB
+        D[Edit the text] --> E([Export as txt, docx or pdf])
+        D --> F[Save on the phone]
+        F -->|when signed in| G([Sync to Firestore])
+    end
+    capture --> read --> keep
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-    npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+    classDef default fill:transparent,stroke:#888888
+    style capture fill:transparent,stroke:#888888,stroke-dasharray:4
+    style read fill:transparent,stroke:#888888,stroke-dasharray:4
+    style keep fill:transparent,stroke:#888888,stroke-dasharray:4
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Recognition depends on how clear the handwriting and the photo are.
 
-## Learn more
+## Tech stack
 
-To learn more about developing your project with Expo, look at the following resources:
+| Area | Tool |
+| --- | --- |
+| App | [React Native](https://reactnative.dev/docs/getting-started) with Expo SDK 52, in TypeScript |
+| Camera | [expo-camera](https://docs.expo.dev/versions/latest/sdk/camera/) |
+| Image hosting | [Cloudinary](https://cloudinary.com/documentation/upload_images) |
+| Text recognition | [APILayer Image to Text](https://marketplace.apilayer.com/image_to_text-api) |
+| Editor | [10tap editor](https://10play.github.io/10tap-editor/) |
+| Accounts and sync | [Firebase Authentication](https://firebase.google.com/docs/auth) and [Firestore](https://firebase.google.com/docs/firestore) |
+| Device storage | react-native-mmkv-storage |
+| Design | Figma |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Getting started
 
-## Join the community
+The app uses native code, so it needs a [development build](https://docs.expo.dev/develop/development-builds/introduction/). It does not run in Expo Go.
 
-Join our community of developers creating universal apps.
+### 1. Requirements
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Node.js](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads)
+- For Android: [Android Studio](https://docs.expo.dev/workflow/android-studio-emulator/) with an emulator or a phone
+- For iOS: a Mac with [Xcode](https://docs.expo.dev/workflow/ios-simulator/)
+- A Cloudinary account with an unsigned upload preset
+- An APILayer key for Image to Text
+
+### 2. Clone and install
+
+```bash
+git clone https://github.com/sim-codes/your-scan.git
+cd your-scan
+npm install
+```
+
+### 3. Add your keys
+
+Create a file named `.env.local` in the `your-scan` folder.
+
+macOS and Linux:
+
+```bash
+touch .env.local
+```
+
+Windows PowerShell:
+
+```powershell
+New-Item .env.local
+```
+
+Open it in a text editor and add:
+
+```
+EXPO_PUBLIC_API_LAYER_API_KEY=your-apilayer-key
+EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=your-cloud-name
+EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your-upload-preset
+```
+
+Git ignores `.env.local`. Values that start with `EXPO_PUBLIC_` are built into the app, so anyone with the app can read them.
+
+### 4. Set up Firebase
+
+The Firebase settings are in [FirebaseConfig.ts](FirebaseConfig.ts). To use your own project, replace them, then turn on email and password sign-in and create a Firestore database.
+
+### 5. Run the app
+
+Android:
+
+```bash
+npx expo run:android
+```
+
+iOS (macOS only):
+
+```bash
+npx expo run:ios
+```
+
+Once the development build is installed, `npm start` is enough for later runs.
+
+## Project structure
+
+```
+your-scan/
+├── App.tsx              Navigation and app entry
+├── FirebaseConfig.ts    Firebase settings
+├── assets/              Fonts and images
+├── components/          Buttons, headers, forms and the image picker
+├── lib/                 Text recognition, storage, sync, export and sign-in
+├── screens/
+│   ├── auth/            Log in and register
+│   └── main/            Home, camera, upload, editor and profile
+└── types/               TypeScript types
+```
+
+## Team
+
+| Role | Name |
+| --- | --- |
+| Product design (UX/UI) | Oluwadimu Samuel |
+| Development | Ibrahim Michael Oluwasegun |
